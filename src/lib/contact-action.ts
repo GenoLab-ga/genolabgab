@@ -3,12 +3,22 @@
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { contactSchema, type ContactState } from "./contact-schema";
+import { SITE_URL } from "./seo";
 
 const str = (v: FormDataEntryValue | null, max: number) =>
   typeof v === "string" ? v.slice(0, max) : "";
 
+// Le jeton doit avoir été obtenu sur notre propre site
+function hostnameAllowed(hostname: string | undefined, requestHost: string | null) {
+  if (process.env.NODE_ENV !== "production") return true; // développement / clés de test
+  if (!hostname) return false;
+  if (hostname === new URL(SITE_URL).hostname) return true;
+  // Prévisualisations Vercel : le widget tourne sur l'adresse du déploiement
+  return process.env.VERCEL_ENV === "preview" && hostname === requestHost;
+}
+
 // Demande à Cloudflare si le jeton Turnstile est authentique
-async function verifyTurnstile(token: string, ip: string | null) {
+async function verifyTurnstile(token: string, ip: string | null, requestHost: string | null) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret || !token) return false;
   try {
@@ -18,8 +28,8 @@ async function verifyTurnstile(token: string, ip: string | null) {
       body: JSON.stringify({ secret, response: token, ...(ip ? { remoteip: ip } : {}) }),
       cache: "no-store",
     });
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
+    const data = (await res.json()) as { success?: boolean; hostname?: string };
+    return data.success === true && hostnameAllowed(data.hostname, requestHost);
   } catch {
     return false; // au moindre doute, on refuse
   }
@@ -58,7 +68,8 @@ export async function sendContact(
   const ip =
     h.get("cf-connecting-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
   const token = str(formData.get("cf-turnstile-response"), 4096);
-  if (!(await verifyTurnstile(token, ip))) {
+  const requestHost = h.get("host")?.split(":")[0] ?? null;
+  if (!(await verifyTurnstile(token, ip, requestHost))) {
     return { status: "error", error: "captcha", values };
   }
 
