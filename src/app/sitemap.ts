@@ -1,79 +1,59 @@
 import type { MetadataRoute } from "next";
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
+import { routing } from "@/i18n/routing";
+import { pages } from "@/lib/sections";
+import { getAllReports, type ReportMeta } from "@/lib/mdx";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE_URL = "https://genolabgab.com";
+// Date de dernière mise à jour des pages fixes (à changer quand leur contenu change)
+const PAGES_UPDATED = new Date("2026-12-02");
 
-/**
- * Chaque page statique déclare sa propre date de dernière modification
- * via `export const lastModified = "YYYY-MM-DD"` en tête de fichier.
- * On importe dynamiquement ces modules pour lire la valeur, exactement
- * comme le blog lit le frontmatter de ses .mdx.
- *
- * Avantage vs git log : aucune dépendance à la profondeur de clone Git
- * de l'environnement de build (shallow clone Vercel = source non fiable,
- * cf. incident précédent). La donnée est portée par le code source lui-même,
- * versionnée avec lui, sans intermédiaire externe.
- */
-const STATIC_PAGES = [
-  { route: "/", modulePath: "../app/page", priority: 1.0, changeFrequency: "monthly" as const },
-  { route: "/about", modulePath: "../app/about/page", priority: 0.9, changeFrequency: "monthly" as const },
-  { route: "/research", modulePath: "../app/research/page", priority: 0.9, changeFrequency: "monthly" as const },
-  { route: "/publications", modulePath: "../app/publications/page", priority: 0.8, changeFrequency: "weekly" as const },
-  { route: "/projects", modulePath: "../app/projects/page", priority: 0.8, changeFrequency: "monthly" as const },
-  { route: "/tapclavier", modulePath: "../app/tapclavier/page", priority: 0.5, changeFrequency: "yearly" as const },
-  { route: "/blog", modulePath: "../app/blog/page", priority: 0.8, changeFrequency: "weekly" as const },
-  { route: "/cv", modulePath: "../app/cv/page", priority: 0.7, changeFrequency: "monthly" as const },
-  { route: "/contact", modulePath: "../app/contact/layout", priority: 0.6, changeFrequency: "yearly" as const },
-];
+const url = (locale: string, path: string) => `${SITE_URL}/${locale}${path}`;
 
-async function getStaticRoutes(): Promise<MetadataRoute.Sitemap> {
-  return Promise.all(
-    STATIC_PAGES.map(async ({ route, modulePath, priority, changeFrequency }) => {
-      let lastModified = new Date();
-      try {
-        const mod = await import(modulePath);
-        if (mod.lastModified) lastModified = new Date(mod.lastModified);
-      } catch {
-        // module introuvable ou export absent -> fallback silencieux
-      }
-      return {
-        url: `${BASE_URL}${route === "/" ? "" : route}`,
-        lastModified,
-        priority,
-        changeFrequency,
-      };
-    })
-  );
-}
-
-function getBlogEntries(): { slug: string; updatedAt: string }[] {
-  const dir = path.join(process.cwd(), "src/content/blog");
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".mdx"))
-    .map((filename) => {
-      const slug = filename.replace(".mdx", "");
-      // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal
-      // `filename` provient de fs.readdirSync(dir), pas d'une entrée utilisateur -> pas de traversal possible
-      const raw = fs.readFileSync(path.join(dir, filename), "utf-8"); // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal
-      const { data } = matter(raw);
-      const updatedAt = data.updatedAt || data.date || new Date().toISOString();
-      return { slug, updatedAt };
-    });
+// Versions de langue d'une adresse (hreflang), avec x-default sur le français
+function languages(path: string, locales: readonly string[] = routing.locales) {
+  return {
+    ...Object.fromEntries(locales.map((l) => [l, url(l, path)])),
+    "x-default": url(locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0], path),
+  };
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = await getStaticRoutes();
-  const blogRoutes: MetadataRoute.Sitemap = getBlogEntries().map(
-    ({ slug, updatedAt }) => ({
-      url: `${BASE_URL}/blog/${slug}`,
-      lastModified: new Date(updatedAt),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })
-  );
-  return [...staticRoutes, ...blogRoutes];
+  const entries: MetadataRoute.Sitemap = [];
+
+  // Accueil + sections, dans chaque langue
+  const paths = ["", ...pages.map((p) => `/${p.slug}`)];
+  for (const path of paths) {
+    for (const locale of routing.locales) {
+      entries.push({
+        url: url(locale, path),
+        lastModified: PAGES_UPDATED,
+        changeFrequency: path === "/reports" ? "weekly" : "monthly",
+        priority: path === "" ? 1 : 0.7,
+        alternates: { languages: languages(path) },
+      });
+    }
+  }
+
+  // Rapports : une adresse par langue où ils existent, reliées entre elles si traduites
+  const byLocale = new Map<string, ReportMeta[]>();
+  for (const locale of routing.locales) byLocale.set(locale, await getAllReports(locale));
+
+  for (const [locale, reports] of byLocale) {
+    for (const r of reports) {
+      const path = `/reports/${r.disease}/${r.slug}`;
+      const available = routing.locales.filter((l) =>
+        byLocale.get(l)?.some((o) => o.disease === r.disease && o.slug === r.slug)
+      );
+      const date = new Date(r.date);
+      entries.push({
+        url: url(locale, path),
+        lastModified: isNaN(date.getTime()) ? undefined : date,
+        changeFrequency: "yearly",
+        priority: 0.6,
+        ...(available.length > 1 ? { alternates: { languages: languages(path, available) } } : {}),
+      });
+    }
+  }
+
+  return entries;
 }
