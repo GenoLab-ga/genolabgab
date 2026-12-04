@@ -1,9 +1,10 @@
 {
   "Metadata": {
     "title": "GenoLabGab · Bioinformatique des maladies infectieuses",
-    "description": "Analyses bioinformatiques de la résistance aux antibiotiques, du paludisme et de la tuberculose."
+    "description": "Analyses bioinformatiques des arbovirus, de la tuberculose, du paludisme et de la résistance aux antibiotiques."
   },
   "Nav": {
+    "arbo": "Arbovirus",
     "tb": "Tuberculose",
     "malaria": "Paludisme",
     "amr": "Résistance aux antibiotiques",
@@ -43,6 +44,10 @@
 },
   "Sections": {
     "soon": "Cette section est en cours de construction.",
+    "arbo": {
+      "title": "Arbovirus",
+      "intro": "Analyses génomiques des arbovirus (dengue, chikungunya, Zika, fièvre jaune) : identification des sérotypes et génotypes, suivi de l'évolution virale et surveillance des épidémies transmises par les moustiques."
+    },
     "tb": {
       "title": "Tuberculose",
       "intro": "Analyses génomiques de Mycobacterium tuberculosis : identification des souches, mutations de résistance aux antituberculeux et surveillance épidémiologique."
@@ -85,8 +90,9 @@
   "title": "À propos de GenoLabGab",
   "missionTitle": "Notre mission",
   "missionText": "GenoLabGab est une initiative indépendante dédiée à l'analyse bioinformatique et à l'interprétation génomique des maladies infectieuses tropicales. Fondée sur la conviction que la génomique peut transformer la surveillance épidémiologique et la prise en charge clinique, notre travail vise à rendre accessible l'expertise nécessaire pour comprendre, suivre et anticiper l'évolution des pathogènes émergents et résistants.",
-  "focusTitle": "Nous nous concentrons sur trois enjeux majeurs de santé publique :",
+  "focusTitle": "Nous nous concentrons sur quatre enjeux majeurs de santé publique :",
   "focus": {
+    "arbo": "Arbovirus : surveillance génomique de la dengue, du chikungunya, du virus Zika et de la fièvre jaune, identification des sérotypes et génotypes circulants, suivi de l'évolution virale",
     "tb": "Tuberculose : détection des souches multirésistantes (MDR-TB) et ultrarésistantes (XDR-TB), suivi des lignages à haut risque (Beijing, CAS)",
     "malaria": "Paludisme : surveillance de la résistance à l'artémisinine et aux antipaludiques partenaires, caractérisation de la diversité génétique de Plasmodium falciparum",
     "amr": "Résistance aux antibiotiques : identification des gènes de résistance acquis et des mutations chromosomiques dans les bactéries prioritaires (ESKAPE)"

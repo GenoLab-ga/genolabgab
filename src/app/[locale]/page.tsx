@@ -34,7 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <h1 className="text-4xl font-semibold tracking-tight lg:text-5xl">GenoLabGab</h1>
     <p className="max-w-xl text-muted">{t("tagline")}</p>
     <ul className="flex flex-wrap justify-center gap-3">
-    {pages.slice(0, 3).map((p) => (
+    {pages.slice(0, 4).map((p) => (
       <li key={p.slug}>
       <Link
       href={`/${p.slug}`}

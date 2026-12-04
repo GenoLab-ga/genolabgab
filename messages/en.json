@@ -1,9 +1,10 @@
 {
   "Metadata": {
     "title": "GenoLabGab · Bioinformatics of infectious diseases",
-    "description": "Bioinformatic analyses of antibiotic resistance, malaria and tuberculosis."
+    "description": "Bioinformatic analyses of arboviruses, tuberculosis, malaria and antibiotic resistance."
   },
   "Nav": {
+    "arbo": "Arboviruses",
     "tb": "Tuberculosis",
     "malaria": "Malaria",
     "amr": "Antibiotic resistance",
@@ -43,6 +44,10 @@
 },
   "Sections": {
     "soon": "This section is under construction.",
+    "arbo": {
+      "title": "Arboviruses",
+      "intro": "Genomic analyses of arboviruses (dengue, chikungunya, Zika, yellow fever): serotype and genotype identification, tracking of viral evolution and surveillance of mosquito-borne outbreaks."
+    },
     "tb": {
       "title": "Tuberculosis",
       "intro": "Genomic analyses of Mycobacterium tuberculosis: strain identification, drug-resistance mutations and epidemiological surveillance."
@@ -85,8 +90,9 @@
   "title": "About GenoLabGab",
   "missionTitle": "Our mission",
   "missionText": "GenoLabGab is an independent initiative dedicated to bioinformatic analysis and genomic interpretation of tropical infectious diseases. Founded on the conviction that genomics can transform epidemiological surveillance and clinical management, our work aims to make accessible the expertise needed to understand, monitor, and anticipate the evolution of emerging and drug-resistant pathogens.",
-  "focusTitle": "We focus on three major public health challenges:",
+  "focusTitle": "We focus on four major public health challenges:",
   "focus": {
+    "arbo": "Arboviruses: genomic surveillance of dengue, chikungunya, Zika and yellow fever viruses, identification of circulating serotypes and genotypes, tracking of viral evolution",
     "tb": "Tuberculosis: detection of multidrug-resistant (MDR-TB) and extensively drug-resistant (XDR-TB) strains, monitoring of high-risk lineages (Beijing, CAS)",
     "malaria": "Malaria: surveillance of artemisinin and partner drug resistance, characterization of Plasmodium falciparum genetic diversity",
     "amr": "Antibiotic resistance: identification of acquired resistance genes and chromosomal mutations in priority bacteria (ESKAPE)"

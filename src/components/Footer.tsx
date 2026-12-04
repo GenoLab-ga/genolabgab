@@ -6,8 +6,8 @@ export default function Footer() {
     const t = useTranslations("Footer");
     const n = useTranslations("Nav");
 
-    const topics = pages.slice(0, 3); // les 3 maladies
-    const others = pages.slice(3); // rapports, à propos, contact
+    const topics = pages.slice(0, 4); // les 4 thèmes
+    const others = pages.slice(4); // rapports, à propos, contact
 
     return (
         <footer className="border-t border-border bg-surface">

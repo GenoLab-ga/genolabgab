@@ -9,6 +9,7 @@
   --border: #e2e8f0;
   --primary: #1d4ed8;
   --primary-soft: #e8f0ff;
+  --arbo: #d97706;
   --tb: #0e7490;
   --malaria: #dc2626;
   --amr: #7c3aed;
@@ -22,6 +23,7 @@
   --color-surface: var(--surface);
   --color-border: var(--border);
   --color-primary: var(--primary);
+  --color-arbo: var(--arbo);
   --color-tb: var(--tb);
   --color-malaria: var(--malaria);
   --color-amr: var(--amr);
