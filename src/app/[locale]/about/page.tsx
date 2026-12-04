@@ -20,7 +20,7 @@ export default async function AboutPage({ params }: Props) {
     setRequestLocale(locale);
     const t = await getTranslations("About");
 
-    const focusKeys = ["tb", "malaria", "amr"] as const;
+    const focusKeys = ["arbo", "tb", "malaria", "amr"] as const;
     const skillKeys = ["sequencing", "bioinformatics", "genomics", "stats", "programming"] as const;
     const rigorKeys = ["code", "containers", "validation", "traceability"] as const;
     const monitoringKeys = ["mutations", "tools", "publications", "guidelines"] as const;

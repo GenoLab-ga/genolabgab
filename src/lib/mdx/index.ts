@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import readingTime from "reading-time";
 
 
-const DISEASES = ["tuberculosis", "malaria", "antibiotic-resistance"] as const;
+const DISEASES = ["arboviruses", "tuberculosis", "malaria", "antibiotic-resistance"] as const;
 type Disease = (typeof DISEASES)[number];
 
 const SAFE_SLUG = /^[a-z0-9-]+$/;

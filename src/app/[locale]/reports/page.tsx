@@ -21,6 +21,7 @@ export default async function ReportsPage({ params }: Props) {
     const reports = await getAllReports(locale);
 
     const diseaseColors = {
+        arboviruses: "bg-arbo",
         tuberculosis: "bg-tb",
         malaria: "bg-malaria",
         "antibiotic-resistance": "bg-amr",
