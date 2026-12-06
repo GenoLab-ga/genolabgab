@@ -77,8 +77,6 @@ export default async function ReportPage({ params }: Props) {
             day: "numeric",
         })}
         </time>
-        <span>·</span>
-        <span>{report.meta.readingTime}</span>
         </div>
         </header>
 

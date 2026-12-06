@@ -9,7 +9,7 @@ const diseaseColors: Record<ReportMeta["disease"], string> = {
     "antibiotic-resistance": "bg-amr",
 };
 
-// Liste de rapports : titre, résumé, date, temps de lecture, jeu de données, tags.
+// Liste de rapports : titre, résumé, date, jeu de données, tags.
 // Partagée par /reports et les pages de section maladie.
 export default function ReportList({ reports, locale }: { reports: ReportMeta[]; locale: string }) {
     return (
@@ -31,8 +31,6 @@ export default function ReportList({ reports, locale }: { reports: ReportMeta[];
             <p className="mt-2 text-sm text-muted">{report.summary}</p>
             <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted">
             <time dateTime={report.date}>{new Date(report.date).toLocaleDateString(locale)}</time>
-            <span>·</span>
-            <span>{report.readingTime}</span>
             {report.dataset && (
                 <>
                 <span>·</span>

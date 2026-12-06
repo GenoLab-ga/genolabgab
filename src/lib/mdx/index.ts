@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import readingTime from "reading-time";
 
 
 const DISEASES = ["arboviruses", "tuberculosis", "malaria", "antibiotic-resistance"] as const;
@@ -18,7 +17,6 @@ export interface ReportMeta {
   summary: string;
   tags: string[];
   dataset?: string;
-  readingTime: string;
   locale: string;
 }
 
@@ -51,7 +49,6 @@ export async function getAllReports(locale: string): Promise<ReportMeta[]> {
         summary: data.summary || "",
         tags: data.tags || [],
         dataset: data.dataset,
-        readingTime: readingTime(content).text,
         locale,
       });
     }
@@ -83,7 +80,6 @@ export async function getReport(
       summary: data.summary || "",
       tags: data.tags || [],
       dataset: data.dataset,
-      readingTime: readingTime(content).text,
       locale,
     },
     content,
