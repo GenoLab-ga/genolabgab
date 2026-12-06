@@ -4,6 +4,8 @@ import { routing } from "@/i18n/routing";
 import { pages } from "@/lib/sections";
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/seo";
+import { getAllReports } from "@/lib/mdx";
+import ReportList from "@/components/ReportList";
 
 type Props = { params: Promise<{ locale: string; section: string }> };
 
@@ -35,14 +37,21 @@ export default async function SectionPage({ params }: Props) {
 
     const t = await getTranslations("Sections");
 
+    // Rapports publiés pour cette maladie (vide pour les autres sections)
+    const reports = (await getAllReports(locale)).filter((r) => r.disease === page.slug);
+
     return (
         <article className="mx-auto max-w-3xl px-6 py-20">
         <span className={`inline-block h-2 w-12 rounded-full ${page.dot}`} />
         <h1 className="mt-4 text-3xl font-semibold tracking-tight">{t(`${page.key}.title`)}</h1>
         <p className="mt-4 text-lg text-muted">{t(`${page.key}.intro`)}</p>
-        <p className="mt-8 rounded-lg border border-border bg-surface p-4 text-sm text-muted">
-        {t("soon")}
-        </p>
+        {reports.length > 0 ? (
+            <ReportList reports={reports} locale={locale} />
+        ) : (
+            <p className="mt-8 rounded-lg border border-border bg-surface p-4 text-sm text-muted">
+            {t("soon")}
+            </p>
+        )}
         </article>
     );
 }

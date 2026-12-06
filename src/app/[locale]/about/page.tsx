@@ -120,7 +120,7 @@ export default async function AboutPage({ params }: Props) {
         <tr className="bg-surface">
         {Array.from({ length: 3 }).map((_, i) => (
             <th key={i} className="border border-border px-4 py-2 text-left font-semibold">
-            {t(`expertiseTable.headers.${i}` as any)}
+            {t(`expertiseTable.headers.${i}` as Parameters<typeof t>[0])}
             </th>
         ))}
         </tr>
@@ -130,7 +130,7 @@ export default async function AboutPage({ params }: Props) {
             <tr key={i} className={i % 2 === 1 ? "bg-surface" : ""}>
             {Array.from({ length: 3 }).map((_, j) => (
                 <td key={j} className="border border-border px-4 py-2">
-                {t(`expertiseTable.rows.${i}.${j}` as any)}
+                {t(`expertiseTable.rows.${i}.${j}` as Parameters<typeof t>[0])}
                 </td>
             ))}
             </tr>
