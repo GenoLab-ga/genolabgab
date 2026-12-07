@@ -1,0 +1,91 @@
+---
+title: "Lire la résistance de la tuberculose dans l'ADN : ce que montre la ré-analyse d'une étude indienne"
+date: "2026-12-07"
+disease: "tuberculosis"
+summary: "Nous avons ré-analysé les données publiques d'une étude indienne qui a séquencé la bactérie de la tuberculose directement dans les crachats de patients. Les mutations de résistance sont fréquentes, mais la qualité très inégale des données limite fortement les conclusions."
+tags: ["séquençage ciblé", "Inde", "résistance", "MDR-TB", "pré-XDR", "Nanopore"]
+dataset: "NCBI SRA, projet PRJNA1177198 (ICMR-NIRT, Inde)"
+---
+
+## Résumé
+
+Une équipe de l'institut indien ICMR-NIRT a séquencé la bactérie de la tuberculose chez 351 patients entre 2022 et 2023, à partir de crachats et de cultures. Leur but était de savoir si l'on peut prédire, en lisant quelques gènes de la bactérie, à quels antibiotiques elle résiste. Leurs résultats ont été publiés en 2026 dans la revue *Microbiology Spectrum*. Les données brutes sont publiques. Nous les avons téléchargées et ré-analysées avec un outil de référence qui compare les mutations observées au catalogue officiel de l'OMS.
+
+Le résultat principal tient en deux constats. Les mutations de résistance sont très fréquentes dans ces échantillons, ce qui est cohérent avec une étude centrée sur des patients suspects de forme résistante. En revanche, une grande partie des données est de trop faible qualité pour conclure, et la plupart des échantillons ne peuvent pas être déclarés « sensibles » avec certitude.
+
+Ces chiffres viennent d'une ré-analyse indépendante. Ils ne remplacent pas les résultats publiés par les auteurs et ne doivent pas servir à orienter un traitement.
+
+## Le principe : chercher la résistance dans les gènes
+
+Chez *Mycobacterium tuberculosis*, la résistance à un antibiotique vient presque toujours d'une mutation dans un petit nombre de gènes connus. Une modification du gène *rpoB*, par exemple, empêche la rifampicine de se fixer sur sa cible. L'OMS tient un catalogue qui indique, mutation par mutation, lesquelles provoquent une résistance.
+
+Le test classique consiste à faire pousser la bactérie en présence de chaque antibiotique, ce qui prend plusieurs semaines. Le séquençage ciblé lit directement les gènes concernés dans l'échantillon du patient. Ici, les chercheurs ont utilisé un kit commercial, Deeplex Myc-TB, qui amplifie environ dix-huit gènes liés à la résistance, puis un séquenceur portable Nanopore. Le résultat peut être obtenu en quelques jours.
+
+Ce gain de temps a une condition. Pour qu'une mutation soit lue de façon fiable, chaque position du gène doit être lue de nombreuses fois. C'est ce qu'on appelle la profondeur de séquençage : une profondeur de 10x signifie que chaque lettre de l'ADN a été lue dix fois en moyenne. En dessous de ce seuil, une mutation peut passer inaperçue, ou au contraire une erreur de lecture peut être prise pour une mutation.
+
+## Ce que nous avons fait
+
+Nous avons téléchargé 277 jeux de données. Dans 93 d'entre eux, moins de 10 % de l'ADN lu appartenait à la bactérie de la tuberculose : la préparation de l'échantillon a échoué, ou l'échantillon contenait surtout de l'ADN humain ou d'autres microbes. Trois autres étaient trop courts pour être exploités. Il restait 179 échantillons, que nous avons analysés avec TBProfiler, un logiciel libre qui applique le catalogue de l'OMS.
+
+Seuls 18 de ces 179 échantillons atteignent une profondeur de 10x sur les principaux gènes de résistance. Pour les autres, une mutation détectée reste une information utile, mais l'absence de mutation ne prouve pas que la bactérie est sensible.
+
+## Les résistances détectées
+
+Pour chaque antibiotique, nous avons classé les échantillons en trois groupes : une mutation de résistance a été trouvée, le gène était bien lu et ne portait aucune mutation (sensible), ou le gène était trop mal lu pour conclure (non évaluable).
+
+| Antibiotique | Mutation de résistance | Sensible, gène bien lu | Non évaluable |
+|---|---|---|---|
+| Rifampicine | 94 | 24 | 61 |
+| Isoniazide | 86 | 25 | 68 |
+| Fluoroquinolones | 72 | 28 | 79 |
+
+Pour les médicaments injectables de deuxième ligne, nous avons trouvé une mutation de résistance chez 18 échantillons pour l'amikacine, 26 pour la kanamycine et 56 pour la streptomycine.
+
+La colonne « non évaluable » est grande. Pour la rifampicine, plus d'un échantillon sur trois ne peut pas être classé. C'est la limite principale de ce jeu de données.
+
+### Les mutations les plus fréquentes
+
+Trois gènes concentrent l'essentiel des résistances, avec des mutations déjà bien connues ailleurs dans le monde. La rifampicine est surtout touchée par la mutation Ser450Leu du gène *rpoB*. L'isoniazide l'est par la mutation Ser315Thr du gène *katG*. Pour les fluoroquinolones, ce sont les mutations Ala90Val et Asp94Gly du gène *gyrA*.
+
+## Les profils de résistance
+
+Les rapports officiels regroupent les patients selon le nombre de médicaments qui ne fonctionnent plus. La tuberculose résistante à la rifampicine (RR-TB) touche le médicament le plus efficace du traitement standard. La forme multirésistante (MDR-TB) résiste en plus à l'isoniazide. La forme pré-ultrarésistante (pré-XDR) ajoute une résistance aux fluoroquinolones, et la forme ultrarésistante (XDR) une résistance à la bédaquiline ou au linézolide. On parle enfin de HR-TB quand seule l'isoniazide est touchée. Certains échantillons portent des mutations de résistance à d'autres médicaments sans entrer dans aucune de ces catégories.
+
+Sur les 164 premiers échantillons analysés, la répartition est la suivante :
+
+| Profil | Nombre d'échantillons |
+|---|---|
+| Sensible (aucune mutation détectée) | 59 |
+| Pré-ultrarésistant (pré-XDR) | 54 |
+| Multirésistant (MDR) | 22 |
+| Résistance à d'autres médicaments, sans profil standard | 9 |
+| Ultrarésistant (XDR) | 8 |
+| Résistant à l'isoniazide seule (HR-TB) | 7 |
+| Résistant à la rifampicine seule (RR-TB) | 5 |
+
+Deux précautions s'imposent. Le groupe « sensible » contient sûrement des bactéries résistantes que la faible profondeur n'a pas permis de voir. Et le nombre élevé de formes pré-XDR reflète probablement le recrutement de l'étude, centré sur des patients chez qui une résistance était suspectée, et non la situation de l'ensemble des malades indiens.
+
+## Les lignées de la bactérie
+
+Les souches de *M. tuberculosis* se répartissent en grandes familles, appelées lignées, qui ont chacune une histoire géographique. Connaître la lignée aide à suivre la circulation des souches.
+
+Parmi les échantillons pour lesquels une lignée a pu être attribuée, nous comptons 13 souches de lignée 4, 12 de lignée 1, 7 de lignée 2 et 2 de lignée 3. Mais 130 échantillons n'ont reçu aucune lignée. Le séquençage ciblé lit très peu de positions en dehors des gènes de résistance, et les marqueurs qui servent à identifier les lignées sont souvent absents. Ces chiffres ne permettent donc pas de décrire la population de souches de l'étude.
+
+## Ce que ces données ne disent pas
+
+Deux gènes importants ne sont pas couverts par cette analyse. Le gène *fabG1* intervient dans une partie des résistances à l'isoniazide. Le gène *Rv0678* est le principal gène de résistance à la bédaquiline, un médicament récent devenu central dans le traitement des formes résistantes. La résistance à la bédaquiline n'a donc pas pu être évaluée correctement.
+
+Toutes les mutations détectées à faible profondeur devraient être confirmées par un second test avant d'en tirer une conclusion sur un patient.
+
+## Ce qu'il faut retenir
+
+Le séquençage ciblé directement sur crachat permet de détecter en quelques jours les mutations de résistance les plus courantes, et cette étude en trouve beaucoup. Sa fiabilité dépend surtout de la qualité de l'échantillon et de la quantité d'ADN bactérien lu. Dans ce jeu de données public, un tiers des échantillons a échoué et seule une petite minorité atteint la profondeur nécessaire pour affirmer qu'une bactérie est sensible.
+
+## Sources
+
+- Gopalaswamy R. et al. (2026). Pilot evaluation of a compact targeted next-generation sequencing with minimum biocontainment for rapid diagnosis of drug-resistant tuberculosis. *Microbiology Spectrum*, 14(7). [doi:10.1128/spectrum.02917-25](https://doi.org/10.1128/spectrum.02917-25)
+- Données brutes : NCBI BioProject [PRJNA1177198](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1177198) (ICMR-National Institute for Research in Tuberculosis, Chennai).
+- Phelan J. E. et al. (2019). Integrating informatics tools and portable sequencing technology for rapid detection of resistance to anti-tuberculous drugs. *Genome Medicine*. [doi:10.1186/s13073-019-0650-x](https://doi.org/10.1186/s13073-019-0650-x)
+- Organisation mondiale de la santé (2023). [Catalogue of mutations in *Mycobacterium tuberculosis* complex and their association with drug resistance, 2e édition](https://www.who.int/publications/i/item/9789240082410).
+- Coll F. et al. (2014). A robust SNP barcode for typing *Mycobacterium tuberculosis* complex strains. *Nature Communications*, 5:4812. [doi:10.1038/ncomms5812](https://doi.org/10.1038/ncomms5812)
+- Jouet A. et al. (2021). Deep amplicon sequencing for culture-free prediction of susceptibility or resistance to 13 anti-tuberculous drugs. *European Respiratory Journal*, 57(3):2002338. [doi:10.1183/13993003.02338-2020](https://doi.org/10.1183/13993003.02338-2020)

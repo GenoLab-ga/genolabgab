@@ -1,0 +1,91 @@
+---
+title: "Reading tuberculosis drug resistance in DNA: what a re-analysis of an Indian study shows"
+date: "2026-12-07"
+disease: "tuberculosis"
+summary: "We re-analysed public data from an Indian study that sequenced the tuberculosis bacterium directly from patients' sputum. Resistance mutations are common, but the very uneven quality of the data sharply limits the conclusions."
+tags: ["targeted sequencing", "India", "resistance", "MDR-TB", "pre-XDR", "Nanopore"]
+dataset: "NCBI SRA, project PRJNA1177198 (ICMR-NIRT, India)"
+---
+
+## Summary
+
+A team at the Indian institute ICMR-NIRT sequenced the tuberculosis bacterium from 351 patients between 2022 and 2023, using sputum samples and cultures. They wanted to know whether reading a handful of the bacterium's genes is enough to predict which antibiotics it resists. Their results were published in 2026 in the journal *Microbiology Spectrum*. The raw data are public. We downloaded them and re-analysed them with a reference tool that compares the mutations it finds against the official WHO catalogue.
+
+The main result comes down to two findings. Resistance mutations are very common in these samples, which fits a study focused on patients suspected of having a resistant form. At the same time, much of the data is too poor to draw conclusions from, and most samples cannot be called "susceptible" with confidence.
+
+These figures come from an independent re-analysis. They do not replace the results published by the authors and must not be used to guide treatment.
+
+## The idea: looking for resistance in the genes
+
+In *Mycobacterium tuberculosis*, resistance to an antibiotic almost always comes from a mutation in a small number of known genes. A change in the *rpoB* gene, for example, stops rifampicin from binding to its target. The WHO keeps a catalogue that lists, mutation by mutation, which ones cause resistance.
+
+The classic test grows the bacterium in the presence of each antibiotic, which takes several weeks. Targeted sequencing reads the relevant genes directly in the patient's sample. Here the researchers used a commercial kit, Deeplex Myc-TB, which amplifies about eighteen resistance-related genes, followed by a portable Nanopore sequencer. Results can be available within a few days.
+
+That speed comes with a condition. To read a mutation reliably, every position in the gene has to be read many times. This is called sequencing depth: a depth of 10x means each letter of the DNA was read ten times on average. Below that threshold, a mutation can be missed, or a reading error can be mistaken for a mutation.
+
+## What we did
+
+We downloaded 277 datasets. In 93 of them, less than 10% of the DNA read belonged to the tuberculosis bacterium: sample preparation failed, or the sample held mostly human DNA or other microbes. Three more were too short to use. That left 179 samples, which we analysed with TBProfiler, a free program that applies the WHO catalogue.
+
+Only 18 of those 179 samples reach a depth of 10x on the main resistance genes. For the others, a detected mutation is still useful information, but finding no mutation does not prove the bacterium is susceptible.
+
+## Resistance detected
+
+For each antibiotic we sorted samples into three groups: a resistance mutation was found, the gene was well read and carried no mutation (susceptible), or the gene was read too poorly to decide (not assessable).
+
+| Antibiotic | Resistance mutation | Susceptible, gene well read | Not assessable |
+|---|---|---|---|
+| Rifampicin | 94 | 24 | 61 |
+| Isoniazid | 86 | 25 | 68 |
+| Fluoroquinolones | 72 | 28 | 79 |
+
+For second-line injectable drugs, we found a resistance mutation in 18 samples for amikacin, 26 for kanamycin and 56 for streptomycin.
+
+The "not assessable" column is large. For rifampicin, more than one sample in three cannot be classified. This is the main limitation of the dataset.
+
+### The most common mutations
+
+Three genes account for most of the resistance, through mutations already well known elsewhere in the world. Rifampicin resistance comes mainly from the Ser450Leu mutation in *rpoB*. Isoniazid resistance comes from the Ser315Thr mutation in *katG*. For fluoroquinolones, the mutations are Ala90Val and Asp94Gly in *gyrA*.
+
+## Resistance profiles
+
+Official reports group patients by how many drugs no longer work. Rifampicin-resistant tuberculosis (RR-TB) affects the most effective drug in the standard treatment. Multidrug-resistant TB (MDR-TB) is also resistant to isoniazid. Pre-extensively drug-resistant TB (pre-XDR) adds resistance to fluoroquinolones, and extensively drug-resistant TB (XDR) adds resistance to bedaquiline or linezolid. HR-TB means only isoniazid is affected. Some samples carry resistance mutations to other drugs without fitting any of these categories.
+
+Among the first 164 samples analysed, the breakdown is:
+
+| Profile | Number of samples |
+|---|---|
+| Susceptible (no mutation detected) | 59 |
+| Pre-extensively drug-resistant (pre-XDR) | 54 |
+| Multidrug-resistant (MDR) | 22 |
+| Resistance to other drugs, no standard profile | 9 |
+| Extensively drug-resistant (XDR) | 8 |
+| Isoniazid-resistant only (HR-TB) | 7 |
+| Rifampicin-resistant only (RR-TB) | 5 |
+
+Two caveats apply. The "susceptible" group almost certainly contains resistant bacteria that the low depth failed to reveal. And the high number of pre-XDR cases probably reflects how the study recruited patients, focusing on people with suspected resistance; it does not describe tuberculosis patients in India as a whole.
+
+## Bacterial lineages
+
+*M. tuberculosis* strains fall into large families called lineages, each with its own geographic history. Knowing the lineage helps track how strains circulate.
+
+Among samples that could be assigned a lineage, we count 13 lineage 4 strains, 12 lineage 1, 7 lineage 2 and 2 lineage 3. But 130 samples received no lineage at all. Targeted sequencing reads very few positions outside the resistance genes, and the markers used to identify lineages are often missing. These numbers therefore cannot describe the population of strains in the study.
+
+## What these data do not tell us
+
+Two important genes are not covered by this analysis. The *fabG1* gene is involved in part of isoniazid resistance. The *Rv0678* gene is the main resistance gene for bedaquiline, a recent drug that has become central to treating resistant forms. Bedaquiline resistance could therefore not be properly assessed.
+
+Every mutation detected at low depth should be confirmed by a second test before drawing any conclusion about a patient.
+
+## Key points
+
+Targeted sequencing directly on sputum can detect the most common resistance mutations within a few days, and this study finds many of them. Its reliability depends above all on sample quality and on how much bacterial DNA gets read. In this public dataset, a third of the samples failed and only a small minority reach the depth needed to state that a bacterium is susceptible.
+
+## Sources
+
+- Gopalaswamy R. et al. (2026). Pilot evaluation of a compact targeted next-generation sequencing with minimum biocontainment for rapid diagnosis of drug-resistant tuberculosis. *Microbiology Spectrum*, 14(7). [doi:10.1128/spectrum.02917-25](https://doi.org/10.1128/spectrum.02917-25)
+- Raw data: NCBI BioProject [PRJNA1177198](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1177198) (ICMR-National Institute for Research in Tuberculosis, Chennai).
+- Phelan J. E. et al. (2019). Integrating informatics tools and portable sequencing technology for rapid detection of resistance to anti-tuberculous drugs. *Genome Medicine*. [doi:10.1186/s13073-019-0650-x](https://doi.org/10.1186/s13073-019-0650-x)
+- World Health Organization (2023). [Catalogue of mutations in *Mycobacterium tuberculosis* complex and their association with drug resistance, 2nd edition](https://www.who.int/publications/i/item/9789240082410).
+- Coll F. et al. (2014). A robust SNP barcode for typing *Mycobacterium tuberculosis* complex strains. *Nature Communications*, 5:4812. [doi:10.1038/ncomms5812](https://doi.org/10.1038/ncomms5812)
+- Jouet A. et al. (2021). Deep amplicon sequencing for culture-free prediction of susceptibility or resistance to 13 anti-tuberculous drugs. *European Respiratory Journal*, 57(3):2002338. [doi:10.1183/13993003.02338-2020](https://doi.org/10.1183/13993003.02338-2020)
