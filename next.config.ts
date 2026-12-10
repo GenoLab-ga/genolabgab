@@ -42,6 +42,12 @@ const redirects = [
   { source: "/blog/resistance-antipaludeenne-plasmodium-ethiopie", destination: "/fr", permanent: true },
   { source: "/blog/sol-mine", destination: "/fr", permanent: true },
   { source: "/blog/surveillance-resistance-mtb-nanopore", destination: "/fr", permanent: true },
+  // Rapport d'exemple supprimé (commit dfcb2b5) → page tuberculose
+  {
+    source: "/:locale(fr|en)/reports/tuberculosis/analyse-tb-2026-001",
+    destination: "/:locale/tuberculosis",
+    permanent: true,
+  },
 ];
 
 const nextConfig: NextConfig = {
