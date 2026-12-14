@@ -42,6 +42,15 @@ const redirects = [
   { source: "/blog/resistance-antipaludeenne-plasmodium-ethiopie", destination: "/fr", permanent: true },
   { source: "/blog/sol-mine", destination: "/fr", permanent: true },
   { source: "/blog/surveillance-resistance-mtb-nanopore", destination: "/fr", permanent: true },
+  // URL sans préfixe de langue → version française, en 308 (permanente).
+  // Sans ça, le middleware next-intl répond en 307 (temporaire) et Google
+  // peut garder l'URL sans préfixe comme canonique.
+  {
+    source: "/:section(arboviruses|tuberculosis|malaria|antibiotic-resistance|reports)",
+    destination: "/fr/:section",
+    permanent: true,
+  },
+  { source: "/reports/:path+", destination: "/fr/reports/:path+", permanent: true },
   // Rapport d'exemple supprimé (commit dfcb2b5) → page tuberculose
   {
     source: "/:locale(fr|en)/reports/tuberculosis/analyse-tb-2026-001",
