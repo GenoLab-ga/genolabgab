@@ -1,0 +1,97 @@
+---
+title: "Artemisinin resistance in Ethiopia: what a re-analysis of 368 isolates shows"
+date: "2026-12-14"
+disease: "malaria"
+summary: "We re-analysed public data from 368 malaria parasites collected across seven regions of Ethiopia. The R622I mutation, linked to a slower response to artemisinin, is present in one parasite in five, and in two thirds of those from Tigray. It did not come from a single strain spreading through the country."
+tags: ["Ethiopia", "artemisinin", "K13", "R622I", "amplicon sequencing", "resistance"]
+dataset: "NCBI SRA, project PRJNA1465284 (malaria resurgence sites, Ethiopia)"
+---
+
+## Summary
+
+First-line malaria treatment relies on artemisinin, given together with a second drug. For several years, parasites that partially resist artemisinin have been emerging in East Africa, including the Horn of Africa. One team sequenced 368 parasites from patients across seven regions of Ethiopia, at sites where malaria has been rising again, and deposited the raw data publicly. We downloaded them and re-analysed them end to end.
+
+The R622I mutation in the *k13* gene, the marker of partial artemisinin resistance specific to this part of the world, is present in 20.6 % of the parasites we analysed. Its distribution is very uneven: 65.1 % in Tigray, 31.9 % in Amhara, 25.0 % in Dire Dawa, and almost nothing in the southern regions. A second mutation, P441L, appears in 15.8 % of parasites from the South Region and nowhere else.
+
+Comparing the parasites with one another, we find no single strain that spread through the country. The 73 parasites carrying R622I fall into 48 distinct genetic groups.
+
+These figures come from an independent re-analysis of the raw data. They do not replace the results published by the team that collected the samples, and they must not be used to guide treatment.
+
+## Why the k13 gene matters
+
+Artemisinin-based combinations are the backbone of treatment for *Plasmodium falciparum* malaria. Artemisinin kills most parasites very quickly, and the partner drug clears what is left.
+
+Some parasites survive artemisinin for longer. This is called partial resistance: the parasite is not insensitive to the drug, but it takes longer to disappear from the blood. In practice that leaves a larger population for the partner drug to handle, the partner drug wears out faster, and treatment eventually fails.
+
+This prolonged survival comes from mutations in the *k13* gene. The WHO maintains a list of mutations whose link to partial resistance is established. In Southeast Asia the dominant mutation is C580Y. In the Horn of Africa it is R622I, a mutation almost absent elsewhere in the world.
+
+## What we analysed
+
+The samples come from project PRJNA1465284, deposited at the ENA and NCBI: 368 patient samples, one per isolate, sequenced with PfSMARRTer. The panel does not try to read the parasite's whole genome. It amplifies 24 short selected regions: 15 cover the resistance genes (*k13*, *crt*, *mdr1*, *dhfr*, *dhps*) and 9 are used to measure genetic diversity.
+
+We assigned each read to its amplicon from the primers at the start of the sequence, trimmed those primers, aligned the reads to the 3D7 reference genome, then counted alleles codon by codon. Five samples were dropped for insufficient reads, leaving 363. The genotyping, coverage and filtering thresholds are documented in the technical report, along with the code that applies them.
+
+The only metadata available are the regions. There is no usable collection date and no patient identifier, which rules out any time trend and any check on whether the samples are independent.
+
+## How R622I is distributed
+
+Of the 354 parasites where codon 622 could be read reliably, 73 carry the mutation, or 20.6 % (95 % confidence interval: 16.7 to 25.1 %). That national figure hides a clear geographic structure.
+
+| Region | Parasites genotyped | R622I carriers | Prevalence (95 % CI) |
+|---|---|---|---|
+| Tigray | 43 | 28 | 65.1 % (50.2–77.6) |
+| Amhara | 119 | 38 | 31.9 % (24.2–40.8) |
+| Dire Dawa | 24 | 6 | 25.0 % (12.0–44.9) |
+| South Region | 114 | 1 | 0.9 % (0.2–4.8) |
+| Afar | 22 | 0 | 0 % (0–14.9) |
+| Gambela | 12 | 0 | 0 % (0–24.3) |
+| Sidama | 20 | 0 | 0 % (0–16.1) |
+
+The gap between regions is very unlikely to be chance (simulated Fisher exact test, p < 10⁻⁵). Two thirds of parasites from Tigray carry the mutation, while we find none in three regions in the south and west. The confidence intervals are wide where few samples were collected: in Gambela, 12 parasites without the mutation are still compatible with a true prevalence of up to 24 %.
+
+The South Region has a mutation of its own. P441L, also listed by the WHO, is found in 18 of the 114 parasites genotyped there, or 15.8 % (10.2–23.6), and in no other region. The two markers occupy separate areas with no overlap.
+
+## The other drugs
+
+The panel also covers markers for older treatments, and the picture there is unambiguous. Mutations linked to sulfadoxine-pyrimethamine are close to fixation in the population: 99.7 % for DHFR S108N, 97.5 % for N51I, 95.6 % for DHPS K540E, 94.4 % for A437G. The CRT K76T mutation, associated with chloroquine, is present in 83.4 % of parasites.
+
+Two mutations are absent: DHFR I164L and DHPS A613S, which accompany the most advanced forms of antifolate resistance. DHPS A581G remains rare (4.4 %). Sulfadoxine-pyrimethamine is no longer used as a curative treatment in Ethiopia, but these markers matter for preventive treatment strategies, which rely on the same drug family.
+
+## One spreading strain, or several origins?
+
+The answer changes how everything else reads. If every parasite carrying R622I descended from one ancestor, we would be watching a single strain spread. If they are genetically varied, the mutation either arose several times independently or has circulated long enough to mix into the rest of the population.
+
+The panel's 9 diversity amplicons exist for this. We reconstructed the variants present in each sample, estimated how many distinct parasites each infection contained, then computed the share of genome shared by every pair of samples.
+
+The 73 R622I carriers fall into 48 different genetic groups, and 36 of them have no close relative anywhere in the sample set. The mutation therefore sits on varied genetic backgrounds, which a single expanding strain would not produce.
+
+The strong relationships we do find are mostly local: 87 % of near-identical parasite pairs come from the same region, against 24 % expected if pairs formed at random. Transmission is playing out locally rather than across the country.
+
+About a third of infections contain several genetically distinct parasites, which is usual in an area of sustained transmission. The proportion ranges from 16.7 % in Gambela to 44.2 % in Tigray.
+
+## What this analysis cannot say
+
+The panel reads only 9 diversity regions, and some of them vary little. Intermediate relationships are therefore poorly resolved: two parasites that are related without being identical can look unrelated. This is not a whole genome, and deletions of the *pfhrp2* and *pfhrp3* genes, which cause rapid diagnostic tests to fail, cannot be assessed here.
+
+Without a collection date or a patient identifier, nothing shows whether R622I is rising or levelling off, and repeat samples from the same patient cannot be ruled out.
+
+Sample numbers vary widely between regions, from 12 to 120. National prevalences computed over the whole set therefore depend on that split rather than on the real population; only the per-region figures can be interpreted.
+
+Finally, a *k13* mutation is not treatment failure. It signals slower parasite clearance. Only clinical efficacy studies can measure whether treatments still cure patients.
+
+## What to take away
+
+In this dataset, R622I is established in northern Ethiopia at levels well above the threshold usually treated as an alert signal, and it arrived there by several routes rather than through one spreading strain. The south of the country has a different profile, with P441L. Markers for the older antimalarials, by contrast, are nearly universal.
+
+## Reproducibility
+
+The full pipeline, the scripts, the result tables and the detailed technical report are published on [GitHub](https://github.com/GenoLab-ga/bioinfos/tree/main/pf_ethiopia). The raw data are public and the analysis can be rerun from the FASTQ files.
+
+## Sources
+
+- Raw data: NCBI BioProject [PRJNA1465284](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1465284).
+- Sadler J. M. et al. (2024). Application of a new highly multiplexed amplicon sequencing tool to evaluate *Plasmodium falciparum* antimalarial resistance and relatedness in individual and pooled samples from Dschang, Cameroon. *Frontiers in Parasitology*, 3:1509261. [doi:10.3389/fpara.2024.1509261](https://doi.org/10.3389/fpara.2024.1509261)
+- Juliano J., Sadler J. PfSMARRTer protocol v1.17. protocols.io. [doi:10.17504/protocols.io.e6nvwbwy7vmk/v3](https://doi.org/10.17504/protocols.io.e6nvwbwy7vmk/v3)
+- Callahan B. J. et al. (2016). DADA2: high-resolution sample inference from Illumina amplicon data. *Nature Methods*, 13:581–583. [doi:10.1038/nmeth.3869](https://doi.org/10.1038/nmeth.3869)
+- Gerlovina I. et al. (2022). Dcifer: an IBD-based method to calculate genetic distance between polyclonal infections. *Genetics*, 222:iyac126. [doi:10.1093/genetics/iyac126](https://doi.org/10.1093/genetics/iyac126)
+- World Health Organization (2024). [World malaria report](https://www.who.int/teams/global-malaria-programme/reports).

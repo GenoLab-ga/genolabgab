@@ -1,0 +1,97 @@
+---
+title: "Résistance à l'artémisinine en Éthiopie : ce que révèle la ré-analyse de 368 isolats"
+date: "2026-12-14"
+disease: "malaria"
+summary: "Nous avons ré-analysé les données publiques de 368 parasites du paludisme prélevés dans sept régions d'Éthiopie. La mutation R622I, liée à une réponse ralentie à l'artémisinine, touche un parasite sur cinq et jusqu'à deux tiers au Tigray. Elle ne vient pas d'une souche unique qui se serait propagée."
+tags: ["Éthiopie", "artémisinine", "K13", "R622I", "séquençage d'amplicons", "résistance"]
+dataset: "NCBI SRA, projet PRJNA1465284 (sites de résurgence du paludisme, Éthiopie)"
+---
+
+## Résumé
+
+Le traitement de référence du paludisme repose sur l'artémisinine, associée à un second médicament. Depuis quelques années, des parasites qui résistent partiellement à l'artémisinine apparaissent en Afrique de l'Est, dont la Corne de l'Afrique. Une équipe a séquencé 368 parasites prélevés chez des patients dans sept régions d'Éthiopie, sur des sites où le paludisme est reparti à la hausse, et a déposé les données brutes en accès public. Nous les avons téléchargées et ré-analysées de bout en bout.
+
+La mutation R622I du gène *k13*, le marqueur de résistance partielle à l'artémisinine propre à cette région du monde, est présente chez 20,6 % des parasites analysés. Sa répartition est très inégale : 65,1 % au Tigray, 31,9 % en Amhara, 25,0 % à Dire Dawa, et pratiquement rien dans les régions du sud. Une seconde mutation, P441L, apparaît chez 15,8 % des parasites de la région Sud et nulle part ailleurs.
+
+En comparant les parasites entre eux, nous ne retrouvons pas une souche unique qui aurait diffusé dans le pays. Les 73 parasites porteurs de R622I se répartissent dans 48 groupes génétiques distincts.
+
+Ces chiffres viennent d'une ré-analyse indépendante des données brutes. Ils ne remplacent pas les résultats publiés par l'équipe qui a collecté les échantillons et ne doivent pas servir à orienter un traitement.
+
+## Pourquoi surveiller le gène k13
+
+Les combinaisons à base d'artémisinine sont le pilier du traitement du paludisme à *Plasmodium falciparum*. L'artémisinine tue très vite la majorité des parasites, et le médicament partenaire élimine ce qui reste.
+
+Certains parasites survivent plus longtemps à l'artémisinine. On parle de résistance partielle : le parasite n'est pas insensible au médicament, mais il met plus de temps à disparaître du sang. En pratique, cela laisse une population plus grande au médicament partenaire, qui s'use plus vite, et le traitement finit par échouer.
+
+Cette survie prolongée vient de mutations du gène *k13*. L'OMS tient une liste des mutations dont le lien avec la résistance partielle est établi. En Asie du Sud-Est, la mutation dominante est C580Y. Dans la Corne de l'Afrique, c'est R622I, une mutation quasiment absente ailleurs dans le monde.
+
+## Ce que nous avons analysé
+
+Les échantillons viennent du projet PRJNA1465284 déposé sur l'ENA et le NCBI : 368 prélèvements de patients, un par échantillon, séquencés avec PfSMARRTer. Ce panel n'essaie pas de lire le génome entier du parasite. Il amplifie 24 courtes régions choisies : 15 couvrent les gènes de résistance (*k13*, *crt*, *mdr1*, *dhfr*, *dhps*) et 9 servent à mesurer la diversité génétique.
+
+Nous avons attribué chaque lecture à son amplicon d'après les amorces présentes en début de séquence, retiré ces amorces, aligné les lectures sur le génome de référence 3D7, puis compté les allèles codon par codon. Cinq échantillons ont été écartés faute de lectures suffisantes, ce qui en laisse 363. Les seuils de génotypage, de couverture et de filtrage sont détaillés dans le rapport technique, avec le code qui les applique.
+
+Les seules métadonnées disponibles sont les régions. Il n'y a ni date de collecte exploitable, ni identifiant patient, ce qui empêche toute lecture temporelle et toute vérification de l'indépendance des échantillons.
+
+## La répartition géographique de R622I
+
+Sur les 354 parasites pour lesquels le codon 622 a pu être lu de façon fiable, 73 portent la mutation, soit 20,6 % (intervalle de confiance à 95 % : 16,7 à 25,1 %). Ce chiffre global cache une structure géographique nette.
+
+| Région | Parasites génotypés | Porteurs de R622I | Prévalence (IC 95 %) |
+|---|---|---|---|
+| Tigray | 43 | 28 | 65,1 % (50,2–77,6) |
+| Amhara | 119 | 38 | 31,9 % (24,2–40,8) |
+| Dire Dawa | 24 | 6 | 25,0 % (12,0–44,9) |
+| Région Sud | 114 | 1 | 0,9 % (0,2–4,8) |
+| Afar | 22 | 0 | 0 % (0–14,9) |
+| Gambela | 12 | 0 | 0 % (0–24,3) |
+| Sidama | 20 | 0 | 0 % (0–16,1) |
+
+L'écart entre régions est très improbable par hasard (test de Fisher exact simulé, p < 10⁻⁵). Deux tiers des parasites du Tigray portent la mutation ; dans les trois régions du sud et de l'ouest, nous n'en trouvons aucun. Les intervalles de confiance sont larges là où peu d'échantillons ont été prélevés : à Gambela, 12 parasites sans mutation sont compatibles avec une prévalence réelle allant jusqu'à 24 %.
+
+La région Sud a sa propre mutation. P441L, également répertoriée par l'OMS, y touche 18 des 114 parasites génotypés, soit 15,8 % (10,2–23,6), et n'apparaît dans aucune autre région. Les deux marqueurs occupent donc des zones distinctes, sans recouvrement.
+
+## Les autres médicaments
+
+Le panel couvre aussi les marqueurs des traitements plus anciens, et le constat est sans ambiguïté. Les mutations liées à la sulfadoxine-pyriméthamine sont presque fixées dans la population : 99,7 % pour DHFR S108N, 97,5 % pour N51I, 95,6 % pour DHPS K540E, 94,4 % pour A437G. La mutation CRT K76T, associée à la chloroquine, est présente chez 83,4 % des parasites.
+
+Deux mutations sont absentes : DHFR I164L et DHPS A613S, qui accompagnent les formes les plus avancées de résistance aux antifolates. DHPS A581G reste rare (4,4 %). La sulfadoxine-pyriméthamine n'est plus utilisée comme traitement curatif en Éthiopie, mais ces marqueurs comptent pour les stratégies de traitement préventif, qui reposent sur la même famille de molécules.
+
+## Une diffusion, ou plusieurs apparitions ?
+
+La réponse change l'interprétation de tout le reste. Si tous les parasites porteurs de R622I descendaient d'un même ancêtre, nous observerions la propagation d'une souche unique. S'ils sont génétiquement variés, la mutation est apparue plusieurs fois indépendamment, ou circule depuis assez longtemps pour s'être mélangée au reste de la population.
+
+Les 9 amplicons de diversité du panel servent à cela. Nous avons reconstruit les variants présents dans chaque échantillon, estimé le nombre de parasites distincts par infection, puis calculé pour chaque paire d'échantillons la proportion de génome partagé.
+
+Les 73 porteurs de R622I se répartissent dans 48 groupes génétiques différents, et 36 d'entre eux n'ont aucun proche parent dans l'échantillonnage. La mutation est donc portée par des fonds génétiques variés, ce qu'une souche unique en expansion ne produirait pas.
+
+Les parentés fortes que nous trouvons sont surtout locales : 87 % des paires de parasites quasiment identiques viennent de la même région, contre 24 % attendus si les paires se formaient au hasard. La transmission se joue donc à l'échelle locale, pas à travers le pays.
+
+Un tiers environ des infections contiennent plusieurs parasites génétiquement distincts, ce qui est habituel dans une zone de transmission soutenue. La proportion va de 16,7 % à Gambela à 44,2 % au Tigray.
+
+## Ce que cette analyse ne peut pas dire
+
+Le panel lit 9 régions de diversité seulement, et certaines varient peu. Les parentés intermédiaires sont donc mal résolues : deux parasites proches sans être identiques peuvent passer pour non apparentés. Ce n'est pas un génome entier, et les délétions des gènes *pfhrp2* et *pfhrp3*, qui font échouer les tests de diagnostic rapide, ne sont pas évaluables ici.
+
+Sans date de collecte ni identifiant patient, rien ne permet de dire si R622I progresse ou se stabilise, ni d'écarter la présence de plusieurs prélèvements d'un même patient.
+
+Le nombre d'échantillons varie fortement d'une région à l'autre, de 12 à 120. Les prévalences nationales calculées sur l'ensemble dépendent donc de cette répartition et non de la population réelle ; les chiffres par région sont les seuls interprétables.
+
+Enfin, une mutation du gène *k13* n'est pas un échec thérapeutique. Elle signale une clairance parasitaire ralentie. Seules des études cliniques d'efficacité peuvent mesurer si les traitements guérissent encore les patients.
+
+## Ce qu'il faut retenir
+
+Dans ce jeu de données, la mutation R622I est installée dans le nord de l'Éthiopie, à un niveau qui dépasse largement le seuil habituellement retenu comme signal d'alerte, et elle y est arrivée par plusieurs voies plutôt que par la diffusion d'une souche unique. Le sud du pays a un profil différent, avec P441L. Les marqueurs des antipaludiques plus anciens sont, eux, presque universels.
+
+## Reproductibilité
+
+Le pipeline complet, les scripts, les tableaux de résultats et le rapport technique détaillé sont publiés sur [GitHub](https://github.com/GenoLab-ga/bioinfos/tree/main/pf_ethiopia). Les données brutes sont publiques et l'analyse peut être relancée à partir des FASTQ.
+
+## Sources
+
+- Données brutes : NCBI BioProject [PRJNA1465284](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1465284).
+- Sadler J. M. et al. (2024). Application of a new highly multiplexed amplicon sequencing tool to evaluate *Plasmodium falciparum* antimalarial resistance and relatedness in individual and pooled samples from Dschang, Cameroon. *Frontiers in Parasitology*, 3:1509261. [doi:10.3389/fpara.2024.1509261](https://doi.org/10.3389/fpara.2024.1509261)
+- Juliano J., Sadler J. PfSMARRTer protocol v1.17. protocols.io. [doi:10.17504/protocols.io.e6nvwbwy7vmk/v3](https://doi.org/10.17504/protocols.io.e6nvwbwy7vmk/v3)
+- Callahan B. J. et al. (2016). DADA2: high-resolution sample inference from Illumina amplicon data. *Nature Methods*, 13:581–583. [doi:10.1038/nmeth.3869](https://doi.org/10.1038/nmeth.3869)
+- Gerlovina I. et al. (2022). Dcifer: an IBD-based method to calculate genetic distance between polyclonal infections. *Genetics*, 222:iyac126. [doi:10.1093/genetics/iyac126](https://doi.org/10.1093/genetics/iyac126)
+- Organisation mondiale de la santé (2024). [World malaria report](https://www.who.int/teams/global-malaria-programme/reports).
